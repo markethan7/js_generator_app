@@ -16,7 +16,7 @@ COUNTRY_CONFIGS = {
         ]
     },
     "ES": {
-        "marca_fields": ["Region", "County/Province", "Municipio/City"],
+        "marca_fields": ["Region", "County/Province", "Municipio/City", "ZIP CODE"],
         "brands": [
             ("DEUTZ-FAHR", "SAP CODE DEUTZ-FAHR", "DEALER DEUTZ-FAHR", "Salesman DEUTZ"),
             ("SAME", "SAP CODE SAME", "DEALER SAME", "Salesman SAME"),
@@ -109,7 +109,7 @@ def genera_js(INPUT_FILE: str, COUNTRY: str) -> Path:
                 if f in df.columns and pd.notna(row[f])
             ]
 
-            marca = ", ".join(marca_values)
+            marca = " - ".join(marca_values)
 
             modello_parts = [brand]
 
@@ -152,3 +152,4 @@ def genera_js(INPUT_FILE: str, COUNTRY: str) -> Path:
         f.write(js_content)
 
     return output_file
+
